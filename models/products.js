@@ -1,0 +1,20 @@
+// const mongoose = require("mongoose");
+import mongoose from "mongoose";
+
+const ProductSchema = mongoose.Schema({
+	id: { type: Number, required: true, unique: true },
+	name: { type: String, required: true },
+	image: { type: String, required: true },
+	category: { type: String, required: true },
+	new_price: { type: Number, required: true },
+	old_price: { type: Number, required: true },
+	date: { type: Date, default: Date.now },
+	availability: { type: Boolean, default: true },
+
+	// description: { type: String, required: true },
+	// colors: [{ type: String }],
+	// sizes: [{ type: String }],
+});
+
+export default mongoose.model("Product", ProductSchema);
+// module.exports = mongoose.model("Product", ProductSchema);
